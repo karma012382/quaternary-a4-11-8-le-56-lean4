@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\pdfobjcompresslevel=0
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=26mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{xcolor,url}
+\definecolor{ink}{RGB}{18,61,85}
+\definecolor{sea}{RGB}{0,104,104}
+\definecolor{muted}{RGB}{75,92,104}
+\usepackage[unicode,hidelinks,bookmarks=false]{hyperref}
+\hypersetup{pdftitle={A bound of 56 for quaternary codes of length 11 and distance 8},pdfauthor={KΛRMA Research}}
+\DeclareUnicodeCharacter{039B}{{\fontencoding{OT1}\selectfont\char3\relax}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\sffamily\color{muted}QUATERNARY CODES\hfill LENGTH 11 \quad DISTANCE 8}%
+\def\@oddfoot{\small\sffamily\color{muted}KΛRMA Research\hfill\thepage}\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\parttitle}[2]{{\color{sea}\sffamily\bfseries #1}\par
+{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{3pt}\hrule\vspace{5pt}}
+\newcommand{\lead}[1]{\textcolor{ink}{\textbf{#1.}}\enspace}
+\newcommand{\src}[1]{\texttt{#1}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\ag}{\operatorname{ag}}
+\newcommand{\loss}{\operatorname{loss}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\begin{document}
+{\color{sea}\sffamily\bfseries FORMAL PROOF \quad / \quad VERSION 1.0.0\par}
+\vspace{7pt}
+{\color{ink}\sffamily\huge\bfseries A bound of 56 for quaternary codes\\[3pt]
+of length 11 and distance 8\par}
+\vspace{5pt}
+KΛRMA Research \hfill 29 December 2026
+\par\vspace{3pt}\hrule\vspace{8pt}
+\lead{Abstract}Every quaternary code of length 11 and minimum distance 8 has at most 56 words, and every such code of length 12 has at most 224.
+A set of 57 words would force three triangles in a graph of exceptional
+pairs. Their coordinate patterns give seven independent tests in a space of dimension
+six. The complete proof is formalized in Lean.
+
+\lead{Setting}Write $A_q(n,d)$ for the largest cardinality of a subset of
+$\{0,\ldots,q-1\}^n$ in which distinct words differ in at least $d$ coordinates.
+The alphabet is a set. All codes, including nonlinear codes, are allowed.
+\begin{center}
+\color{ink}\large\bfseries Theorem\quad
+$\boldsymbol{A_4(11,8)\le 56}$
+\qquad Corollary\quad $\boldsymbol{A_4(12,8)\le 224}$
+\end{center}
+For the corollary, partition by the first symbol. Removing that coordinate within
+each class preserves distances and leaves at most 56 words per class.
+The library lemma \src{AqIV.shorten\_ub} implements this argument.
+
+\lead{Comparison}Brouwer's table [1] lists $48$--$60$ for $(11,8)$ and
+$145$--$240$ for $(12,8)$, with both upper bounds proved by Polak
+[2, Proposition 2.4 and Corollary 2.5 of arXiv:1606.05144v2]. For $(12,8)$, an unrefereed Zenodo
+deposit by Vander Galien [3, version 1.1] reports the tighter pair-certificate
+upper bound $A_4(12,8)\le 235$. Our shortening corollary improves this to $224$.
+Together with the tabulated lower bounds, the results give
+\[
+  48\le A_4(11,8)\le 56 \qquad\text{and}\qquad 145\le A_4(12,8)\le 224 .
+\]
+Whether either upper bound is attainable remains open.
+
+\lead{Strategy}Take exactly 57 words from a hypothetical larger code and call this
+set $C$. For distinct words put $a(x,y)=\ag(x,y)$, the number of equal coordinates.
+Then $0\le a(x,y)\le3$. Join pairs with one agreement by a positive edge and
+pairs with two by a negative edge. Let $G$ count ordered adjacent pairs.
+The two signs are precisely the nonzero off-diagonal entries of an agreement
+matrix over $\F$.
+
+Three reductions drive the proof. First, remove vertices of high degree and use
+the ternary Gram matrix to constrain the remaining components. Next, count losses
+inside coordinate classes to identify several special 12-sets. Finally, force a
+degree-two vertex shared by two of these sets. It supplies the first triangle.
+Each set supplies one more triangle outside their intersection.
+
+This article gives a guide to the formal proof. The source contains the full
+case reductions, including the finite inequalities used on the next two pages.
+No table of code bounds enters the proof.
+\newpage
+
+\parttitle{01 \quad REDUCTION}{From agreements to three cases}
+\lead{Deleting high degrees}The relation \src{Peeling.Peel} at threshold 3
+removes a current vertex of maximum degree while that degree is at least three.
+Write $B$ for the remainder, $d$ for the number of deletions and $b$ for the
+sum of the removed degrees in excess of three. Thus $G=2|E(B)|+6d+2b$.
+The components of $B$ are paths, cycles and isolated vertices. Count isolated
+edges by $p$ and triangles whose edge signs multiply to $-1$ by $t$.
+Let $m,e$ count vertices and edges in all other components. Then
+\[
+ 57-d=2p+3t+m,\qquad G/2=p+3t+e+3d+b .
+\]
+Signs on such a triangle need not all be negative at this stage.
+
+\lead{The ternary form}Use a scalar coordinate of weight 11 and eleven copies
+of the four-symbol block $4I-J$, where $J$ is the all-ones matrix. Factor out
+the constant vector in each block. With $v_x=(1,e_{x_1},\ldots,e_{x_{11}})$,
+\[
+ (v_x,v_y)=11+\sum_{i=1}^{11}(4[x_i=y_i]-1)=4a(x,y).
+\]
+This includes $a(x,x)=11$, so the diagonal is $-1$ modulo 3. Each block has
+three orthogonal positive axes represented by $e_0+e_j$ for $1\le j\le3$.
+The resulting space has dimension 34 and discriminant $-1$.
+For an edge use $v_x+a(x,y)v_y$. The formal component analysis selects
+mutually orthogonal isotropic directions from the edge vectors. For Gram rank
+$k$ and selected span dimension $s$ it gives
+\[
+ k+2s\le34,\quad 2(p+3t)+1\le3^s,\quad
+ 20\le k\le26,\quad 4\le s\le6 .
+\]
+The quotient by these isotropic directions in their orthogonal complement
+has dimension $34-2s$ and discriminant $(-1)^{s+1}$.
+
+\lead{Where the cases close}No class has size 16.
+\src{GramSpace.model57} collects the degree, rank and column bounds including
+$G\le108$. The modules \src{ExtremalBand} and \src{EdgeProfiles} exclude 108.
+For 106 the slice and rank bounds force $(k,s)=(24,5)$ and $e\ge2$.
+Put $F=3(k-p-t)-2m+e$. The two counts above give $F+d+b=11$ in this case.
+The constraints $d+b\ge3$ and \src{Residual.toll} force $e=m=4$ and $F=8$.
+The two branches of \src{Residual.close106} then require $38\le34$ or $8\le7$.
+
+For $G\le104$, \src{Residual.tailZero}, \src{rank21}, \src{profile} and
+\src{fullSix} give $e=b=0$, $k=p+t+m=21$, $s=6$ and $d+m\le1$.
+Solving gives $p=6+d-2m$, $t=15-d+m$. The list $X$ consists of zero
+and both signs of the selected edge directions, one pair per edge.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rrrrr|rr}
+$G$ & $d$ & $p$ & $t$ & $m$ & $|E(B)|$ & $|X|$\\ \hline
+102&0&6&15&0&51&103\\
+104&0&4&16&1&52&105\\
+104&1&7&14&0&49&99
+\end{tabular}
+\end{center}
+\newpage
+
+\parttitle{02 \quad RIGIDITY}{Which edges can touch a small class?}
+\lead{A column identity}Give distinct pairs loss $3-a(x,y)$ and diagonal
+pairs loss zero. Let $\cost(A,i)$ sum the loss over ordered pairs in $A$
+agreeing at $i$. Write $c_i=\cost(B,i)$ and $g_i=c_i-16$.
+Each edge contributes two per orientation across the columns, so
+$\sum_i g_i=4|E(B)|-176\ge20$.
+By \src{TriangleWitness.boundBill}, $g_i\le8$ and each selected index
+($g_i>0$) has class sizes $(12,15,15,15)$ in $C$. There are at least three.
+The 15-sets have zero loss. Write $S_i$ for the 12-set and $A_i=S_i\cap B$.
+Then $c_i$ is the internal loss of $A_i$.
+
+For $j\ne i$ let $u_{jb}$ count words of $S_i$ with symbol $b$ at $j$.
+Counting coincidences away from $i$ gives
+\[
+ D_i=\sum_{j\ne i,b}(u_{jb}-3)(u_{jb}-4)
+     =24-\cost(C,i)\le24-c_i .
+\]
+Indeed, the loss is $2\cdot12\cdot11-\sum_{j\ne i,b}u_{jb}(u_{jb}-1)$,
+and each column contributes 24 more collisions than its contribution to $D_i$.
+When $D_i=0$ each count is three and each row has loss two.
+
+\lead{The probe}Let $Z$ be the scalar unit and $P$ the sum of $Z$ and
+11 times the basis vector of the selected symbol at $i$. Thus
+$(P,v_x)=44[x\in S_i]$ and $(Z,v_x)=11$.
+Write $r=2|E(A_i)|$. Since $16<c_i\le2r$, we have $r\ge9$.
+Only edges incident with $A_i$ can register on $P$, so the support in $X$ is at most
+$2\sum_{x\in A_i}\deg_B x-r\le48-9=39$.
+The zero section contains zero and opposite pairs. Its odd size is at least 61.
+
+\lead{Slice bounds}Suppose $P$ acts nontrivially on $X$. Its zero section
+has rank at most five. If $Z$ acts nontrivially there, \src{mixed60} bounds
+its size by 60. Here the central part has rank at most four and size at most
+52, and the two remaining levels together contribute at most eight.
+For the central bound, size $N\ge53$ and $U$ active symbol positions imply
+$(N-19)U\le18(N-1)$, hence $U\le27$. The endpoint count in \src{focusCap}
+and the energy inequality \src{tighter} give at most 21 words, whence
+$N\le2\cdot21+1$. Thus $Z$ vanishes on the section. Independent restrictions
+of $P,Z$ would give rank at most four and size at most 55 by \src{level4}.
+Consequently on $X$ one has $P=0,Z$ or $-Z$.
+
+\lead{Eliminating the switch}If $P=-Z$, then $P+Z$ descends to the
+22-dimensional quotient. Its norm is $11+3\cdot11^2+22+11\equiv-1$
+and it pairs with every word as 11 or 55. Choose one word from each of the
+21 components and change its sign to make this pairing $-1$.
+Subtract the sum of these orthogonal norm $-1$ vectors from $P+Z$.
+The residual is orthogonal to all 21 and has norm $-1+21\equiv-1$.
+The resulting basis has discriminant $+1$, contradicting $-1$.
+\newpage
+
+\parttitle{03 \quad INTERSECTIONS}{One common triangle and two more}
+\lead{Fixing the signs}Suppose $P=Z$ on $X$. For a positive edge the equality
+$44([x\in S_i]+[y\in S_i])\equiv22\pmod3$ puts both ends in $A_i$.
+They avoid every other selected $S_j$. Indeed a zero probe there excludes
+contact, and a probe equal to $Z$ forces a second agreement.
+The center has support at least 12 by \src{Residual.minSupport}. Only positive
+edges contribute, so $A_i\setminus S_j$ has loss at least 24. This forces
+$D_i=0$. Exactly three points then lie in $S_i\cap S_j$, leaving at most
+nine rows of loss two, a contradiction. Hence $P=0$ on $X$.
+The edge equation now gives $a(x,y)=2$ and $y\in A_i$ whenever $x\in A_i$
+is incident with an edge $xy$ in $B$. In particular
+$c_i=\sum_{x\in A_i}\deg_B x$.
+
+\lead{Counting repeated membership}Let $h$ be the number of selected indices,
+$L(x)$ the number of selected 12-sets containing $x$, and
+$M_i=\sum_{x\in S_i}L(x)$. For each other selected index use
+$2(3-u)\le(u-3)(u-4)$ at $u=|S_i\cap S_j|$. The self-intersection has size
+12, so
+\[
+                       6h+18\le D_i+2M_i .
+\]
+Suppose no degree-two vertex belongs to two selected sets. Then
+$L(x)+\deg_B x\le3$ for every nonisolated $x\in A_i$. In degree one this
+uses the two agreements with its neighbor. The $m$ isolated vertices and
+$d$ deleted words cost at most $h$ each beyond the baseline. Thus
+\[
+ M_i+c_i\le36+h(m+d)\le36+h,\qquad 4h+3g_i\le30 .
+\]
+Summing over selected indices yields $60\le h(30-4h)$, whereas
+$4h(30-4h)=225-(4h-15)^2<240$. Choose a degree-two vertex $x$ shared by
+$S_i,S_j$. Its neighbors $y,z$ are in both sets. Orthogonality of
+$v_x+2v_y$ to $v_z$ gives $8+8a(y,z)\equiv0\pmod3$, forcing $a(y,z)=2$.
+
+\lead{Three witnesses}The common triangle uses both agreements of each
+pair at $i,j$. It has three different symbols at any third coordinate $a$.
+The column bound \src{dl\_nonneg} gives $|S_i\cap S_j|\le3$.
+Without a degree-two vertex of $A_i$ outside $S_j$ one would have
+$c_i\le12+3$. Such a vertex and its neighbors give a triangle in $A_i$
+outside $S_j$. Its symbols at $j$ are distinct since each 15-set has zero loss.
+Interchanging $i,j$ gives the other triangle.
+
+These witnesses form \src{Chain} $[a,i,j]$. At each step two edge differences
+vanish on later coordinate probes and on $Z$. Two symbol probes at
+the current coordinate distinguish the differences independently. Starting with
+one nonzero central pairing gives a triangular pairing matrix of rank
+$1+2\cdot3=7$ in dimension six (\src{Residual.chainRank}).
+This contradiction proves the theorem.
+\newpage
+
+\setlength{\parskip}{3pt}
+\parttitle{04 \quad VERIFICATION}{Reading and checking the formal proof}
+\lead{Statements}The module \src{QuaternaryA4118.Corollary} exports the
+following theorems in the namespace \src{QuaternaryA4118}.
+\begin{verbatim}
+a4_11_8_le_56  : AqIV.IsUB 4 11 8 56
+a4_12_8_le_224 : AqIV.IsUB 4 12 8 224
+\end{verbatim}
+In \src{CodeFoundation.lean}, a word is a function from \src{Fin n} to
+\src{Fin q}. The recursive distance counts positions with unequal symbols.
+The predicate \src{IsCode} tests the head against every later word and recurses
+on the tail. Positive distance excludes repeated entries. Thus \src{IsUB}
+quantifies over arbitrary lists representing codes, with no algebraic conditions.
+
+\lead{Proof boundary}All 250 proof modules depend externally only on
+\src{Init}. The proof of \src{TriangleWitness.threeWitness} discharges
+the remaining hypothesis in the length-11 argument. The dependency scan reaches
+no axioms. The scanner itself imports \src{Lean} as a separate inspection tool.
+
+\lead{Reproduction}In a fresh extraction use Python 3.12 and Lean 4.37.1.
+Place \src{lean}, \src{leanchecker}, \src{leanexport} and \src{nanoda\_bin}
+on the command search path. From the directory containing this manuscript run
+\begin{verbatim}
+python3 verify.py
+python3 build.py
+sh check.sh
+\end{verbatim}
+The build prints axiom dependencies for the public results. The shell script
+scans types and proof bodies, runs \src{leanchecker {-}{-}fresh} on the root,
+exports declarations with \src{leanexport}, and runs
+\src{leanchecker {-}{-}from-export} and \src{nanoda\_bin} on the export.
+The permitted axiom list is empty. The README gives the command sequence.
+
+\lead{Independent arithmetic}Python checks the three cases, all 455 ordered
+quadruples of nonnegative integers summing to 12, the support bound, the sign calculation
+and the membership inequalities. The relaxed scalar maximum is $18<20$.
+The negative control \mbox{\src{python3 verify.py {-}{-}force-fail}} should reject
+all eight layers and exit with status 1.
+
+\begingroup\raggedright\hyphenpenalty=10000
+\lead{AI assistance}Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, Lean 4 formalization, exact-integer verification, and drafting. KΛRMA Research directed the research, set the verification standards, reviewed all results, and takes full responsibility for the content.\par\endgroup
+
+{\color{ink}\sffamily\large\bfseries References\par}
+\small
+[1] A. E. Brouwer, \emph{Table of general quaternary codes}, rows 11 and 12, column 8.\\
+\url{https://aeb.win.tue.nl/codes/quaternary-1.html} \hfill Accessed \mbox{29 December 2026}.
+
+[2] S. C. Polak, New nonbinary code bounds based on divisibility arguments,
+\emph{Des. Codes Cryptogr.} \textbf{86}(4) (2018), 861--874.
+\mbox{\url{https://doi.org/10.1007/s10623-017-0366-0}}\\
+Numbering follows \href{https://arxiv.org/abs/1606.05144v2}{Proposition 2.4 and Corollary 2.5 of arXiv:1606.05144v2}.
+
+[3] C. Vander Galien, New lower bounds and exact values for subspace codes,
+permutation codes and difference triangle sets, and upper bounds for non-binary
+codes, Zenodo, version 1.1 (13 December 2026, retained in v1.6--v1.8, unrefereed
+deposit), \url{https://doi.org/10.5281/zenodo.25164848}
+(latest series \url{https://doi.org/10.5281/zenodo.25161089}).
+\end{document}
