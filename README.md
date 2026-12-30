@@ -43,8 +43,7 @@ declarations. Generated unsafe declarations outside that closure are listed
 in scan.log. The scanner lists safe names with string components
 in names.txt. It chooses maximal declarations in the dependency graph,
 then adds roots for any uncovered recursive components. It verifies that
-the resulting 354 roots reach every listed name. Passing only these roots
-to leanexport keeps the argument list below the Windows command-line limit.
+the resulting 354 roots reach every listed name.
 The exported dependency closure contains 6,661 declarations.
 
 The script check.sh sets LEAN_PATH to the local build directory, runs the
@@ -102,8 +101,6 @@ $145\le A_4(12,8)\le 224$. Whether either 56 or 224 is attainable remains open.
 
 To regenerate the five-page guide, run pdflatex twice on MANUSCRIPT.tex
 with the Latin Modern, AMS, geometry, xcolor, url and hyperref packages.
-Then run `python3 tools/pdf_ascii.py` once in the same directory to wrap
-the compressed PDF streams in ASCIIHex for byte-oriented text searches.
 The PDF omits timestamps and the trailer identifier.
 
 ## AI assistance
