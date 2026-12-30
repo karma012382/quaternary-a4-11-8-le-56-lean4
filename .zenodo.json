@@ -1,17 +1,17 @@
 {
   "title": "A bound of 56 for quaternary codes of length 11 and distance 8",
   "upload_type": "software",
-  "version": "1.0.0",
-  "publication_date": "2026-12-29",
+  "version": "1.0.1",
+  "publication_date": "2026-12-30",
   "license": "MIT",
   "creators": [{"name": "KΛRMA Research"}],
-  "description": "<p>A Lean 4.37.1 proof for arbitrary quaternary codes establishes A₄(11,8) ≤ 56 and A₄(12,8) ≤ 224. Polak (Des. Codes Cryptogr. 86 (2018)) proved A₄(11,8) ≤ 60 and A₄(12,8) ≤ 240, the upper bounds in Brouwer's table. The unrefereed Zenodo deposit by Vander Galien (v1.1) reports a pair-certificate bound of 235 at length 12. With the tabulated lower bounds we obtain 48 ≤ A₄(11,8) ≤ 56 and 145 ≤ A₄(12,8) ≤ 224. Attainability of both upper bounds remains open. The proof modules import only Init externally. The package includes an English proof guide and independent integer checks.</p><p>Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, Lean 4 formalization, exact-integer verification, and drafting. KΛRMA Research directed the research, set the verification standards, reviewed all results, and takes full responsibility for the content.</p>",
+  "description": "<p>A Lean 4.37.1 proof for arbitrary quaternary codes establishes A₄(11,8) ≤ 56 and A₄(12,8) ≤ 224. Polak (Des. Codes Cryptogr. 86 (2018)) proved A₄(11,8) ≤ 60 and A₄(12,8) ≤ 240, the upper bounds in Brouwer's table. The unrefereed Zenodo deposit by Vander Galien (v1.1) reports a pair-certificate bound of 235 at length 12. With the tabulated lower bounds we obtain 48 ≤ A₄(11,8) ≤ 56 and 145 ≤ A₄(12,8) ≤ 224. Attainability of both upper bounds remains open. The proof modules import only Init externally. The package includes an English proof guide and exact integer checks.</p><p>Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, Lean 4 formalization, exact-integer verification, and drafting. KΛRMA Research directed the research, set the verification standards, reviewed all results, and takes full responsibility for the content.</p>",
   "keywords": ["quaternary codes", "Hamming distance", "Lean 4", "formal verification"],
   "related_identifiers": [
     {"identifier": "10.1007/s10623-017-0366-0", "scheme": "doi", "relation": "references"},
     {"identifier": "10.5281/zenodo.25164848", "scheme": "doi", "relation": "references"},
     {"identifier": "arXiv:1606.05144", "relation": "references", "scheme": "arxiv"},
     {"identifier": "https://github.com/karma012382/quaternary-a4-11-8-le-56-lean4", "relation": "isSupplementedBy", "scheme": "url"},
-    {"identifier": "https://github.com/karma012382/quaternary-a4-11-8-le-56-lean4/releases/tag/v1.0.0", "relation": "isIdenticalTo", "scheme": "url"}
+    {"identifier": "https://github.com/karma012382/quaternary-a4-11-8-le-56-lean4/releases/tag/v1.0.1", "relation": "isIdenticalTo", "scheme": "url"}
   ]
 }

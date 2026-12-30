@@ -1,6 +1,6 @@
 # A bound of 56 for quaternary codes of length 11 and distance 8
 
-Version 1.0.0 · KΛRMA Research · MIT
+Version 1.0.1 · KΛRMA Research · MIT
 
 Every quaternary code of length 11 and minimum Hamming distance at least 8
 has at most 56 words. Partitioning a length-12 code by its first symbol and
@@ -80,7 +80,7 @@ must have positive distance at least the specified minimum.
 three witnesses. [TriangleWitness](QuaternaryA4118/TriangleWitness/Main.lean)
 constructs them. The closure of the two exported results contains no axioms.
 
-## Independent checks and scope
+## Exact integer checks and scope
 
 The integer program checks the source digests and selected definitions, the
 three residual cases, all 455 cell profiles, the probe and sign bounds and

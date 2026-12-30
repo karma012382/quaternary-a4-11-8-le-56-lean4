@@ -35,12 +35,12 @@
 \newcommand{\loss}{\operatorname{loss}}
 \newcommand{\card}[1]{\lvert #1\rvert}
 \begin{document}
-{\color{sea}\sffamily\bfseries FORMAL PROOF \quad / \quad VERSION 1.0.0\par}
+{\color{sea}\sffamily\bfseries FORMAL PROOF \quad / \quad VERSION 1.0.1\par}
 \vspace{7pt}
 {\color{ink}\sffamily\huge\bfseries A bound of 56 for quaternary codes\\[3pt]
 of length 11 and distance 8\par}
 \vspace{5pt}
-KΛRMA Research \hfill 29 December 2026
+KΛRMA Research \hfill 30 December 2026
 \par\vspace{3pt}\hrule\vspace{8pt}
 \lead{Abstract}Every quaternary code of length 11 and minimum distance 8 has at most 56 words, and every such code of length 12 has at most 224.
 A set of 57 words would force three triangles in a graph of exceptional
@@ -85,7 +85,6 @@ Each set supplies one more triangle outside their intersection.
 
 This article gives a guide to the formal proof. The source contains the full
 case reductions, including the finite inequalities used on the next two pages.
-No table of code bounds enters the proof.
 \newpage
 
 \parttitle{01 \quad REDUCTION}{From agreements to three cases}
@@ -274,7 +273,7 @@ exports declarations with \src{leanexport}, and runs
 \src{leanchecker {-}{-}from-export} and \src{nanoda\_bin} on the export.
 The permitted axiom list is empty. The README gives the command sequence.
 
-\lead{Independent arithmetic}Python checks the three cases, all 455 ordered
+\lead{Exact arithmetic}Python checks the three cases, all 455 ordered
 quadruples of nonnegative integers summing to 12, the support bound, the sign calculation
 and the membership inequalities. The relaxed scalar maximum is $18<20$.
 The negative control \mbox{\src{python3 verify.py {-}{-}force-fail}} should reject
