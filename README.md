@@ -106,3 +106,7 @@ The PDF omits timestamps and the trailer identifier.
 ## AI assistance
 
 Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, Lean 4 formalization, exact-integer verification, and drafting. KΛRMA Research directed the research, set the verification standards, reviewed all results, and takes full responsibility for the content.
+
+## Contact
+
+If you build on these results, please cite this release and let us know: https://thebenchmarque.com/karma-research#krForm
